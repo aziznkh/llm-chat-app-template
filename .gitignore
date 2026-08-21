@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.wrangler/
+.dev.vars
+.env
+.DS_Store
+coverage/
+
+# Android
+clients/android/.gradle/
+clients/android/build/
+clients/android/**/build/
+clients/android/local.properties
+*.apk
+*.aab
+
+# iOS
+clients/ios/**/*.xcuserstate
+clients/ios/**/xcuserdata/
+clients/ios/**/DerivedData/

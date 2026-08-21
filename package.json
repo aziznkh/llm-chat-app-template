@@ -1,0 +1,26 @@
+{
+  "name": "health-sync",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Multi-tenant health data sync platform: mobile ingest -> Cloudflare Workers + D1 -> read-only MCP server",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run typecheck",
+    "db:migrate:local": "npm run db:migrate:local --workspace=@health-sync/ingest-api",
+    "dev:ingest": "npm run dev --workspace=@health-sync/ingest-api",
+    "dev:mcp": "npm run dev --workspace=@health-sync/mcp-server"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8",
+    "wrangler": "^4.125.0"
+  }
+}

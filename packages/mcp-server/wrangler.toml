@@ -1,0 +1,40 @@
+name = "health-sync-mcp"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Separate Worker, separate domain from the ingest API (spec §3.5).
+# Secrets:
+#   wrangler secret put STATIC_TOKENS   # phase 1: {"<token>":{"tenant_id":"...","user_id":"..."}}
+#   wrangler secret put JWT_SIGNING_KEY # phase 2: OAuth 2.1 access-token key
+[vars]
+AUTH_MODE = "static"        # "static" (phase 1) | "jwt" (phase 2)
+JWT_ISSUER = "https://auth.health-sync.invalid"
+JWT_AUDIENCE = "health-sync-mcp"
+RESOURCE_URL = "https://mcp.health-sync.invalid"
+ENVIRONMENT = "dev"
+
+# Same database as the ingest Worker. This Worker issues no writes other than
+# audit rows (spec §3.5, §11).
+[[d1_databases]]
+binding = "DB"
+database_name = "health_sync_dev"
+database_id = "REPLACE_WITH_D1_ID"
+
+[env.staging]
+name = "health-sync-mcp-staging"
+vars = { AUTH_MODE = "jwt", JWT_ISSUER = "https://auth.health-sync.invalid", JWT_AUDIENCE = "health-sync-mcp", RESOURCE_URL = "https://mcp-staging.health-sync.invalid", ENVIRONMENT = "staging" }
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "health_sync_staging"
+database_id = "REPLACE_WITH_D1_ID"
+
+[env.prod]
+name = "health-sync-mcp-prod"
+vars = { AUTH_MODE = "jwt", JWT_ISSUER = "https://auth.health-sync.invalid", JWT_AUDIENCE = "health-sync-mcp", RESOURCE_URL = "https://mcp.health-sync.invalid", ENVIRONMENT = "prod" }
+
+[[env.prod.d1_databases]]
+binding = "DB"
+database_name = "health_sync_prod"
+database_id = "REPLACE_WITH_D1_ID"

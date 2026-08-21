@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Health Sync</string>
+    <string name="rationale">
+        Health Sync reads your health measurements so you can ask questions about
+        them in your own words. Data is never used for advertising and is never
+        shared with data brokers.
+    </string>
+</resources>

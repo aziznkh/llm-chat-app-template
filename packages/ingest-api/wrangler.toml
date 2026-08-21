@@ -1,0 +1,51 @@
+name = "health-sync-ingest"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Secrets — never in this file (spec §9):
+#   wrangler secret put STATIC_TOKENS   # phase 1: {"<token>":{"tenant_id":"...","user_id":"..."}}
+#   wrangler secret put JWT_SIGNING_KEY # phase 2: HS256 signing key
+[vars]
+AUTH_MODE = "static"       # "static" (phase 1) | "jwt" (phase 2)
+JWT_ISSUER = "https://auth.health-sync.invalid"
+JWT_AUDIENCE = "health-sync-ingest"
+ENVIRONMENT = "dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "health_sync_dev"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"
+
+# Short-TTL cache for verified tokens (spec §9). Optional in phase 1.
+# [[kv_namespaces]]
+# binding = "TOKEN_CACHE"
+# id = "REPLACE_WITH_KV_ID"
+
+# Per-device and per-tenant rate limiting (spec §9). Enable in phase 2.
+# [[unsafe.bindings]]
+# name = "RATE_LIMITER"
+# type = "ratelimit"
+# namespace_id = "1001"
+# simple = { limit = 120, period = 60 }
+
+[env.staging]
+name = "health-sync-ingest-staging"
+vars = { AUTH_MODE = "jwt", JWT_ISSUER = "https://auth.health-sync.invalid", JWT_AUDIENCE = "health-sync-ingest", ENVIRONMENT = "staging" }
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "health_sync_staging"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"
+
+[env.prod]
+name = "health-sync-ingest-prod"
+vars = { AUTH_MODE = "jwt", JWT_ISSUER = "https://auth.health-sync.invalid", JWT_AUDIENCE = "health-sync-ingest", ENVIRONMENT = "prod" }
+
+[[env.prod.d1_databases]]
+binding = "DB"
+database_name = "health_sync_prod"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"

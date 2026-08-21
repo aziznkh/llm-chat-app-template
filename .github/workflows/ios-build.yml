@@ -1,0 +1,36 @@
+name: iOS
+
+# Phase 3. The client does not exist yet, so this workflow is a placeholder
+# that stays green rather than a red X on every commit.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'clients/ios/**'
+      - '.github/workflows/ios-build.yml'
+  pull_request:
+    paths:
+      - 'clients/ios/**'
+      - '.github/workflows/ios-build.yml'
+
+jobs:
+  build:
+    name: Build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for an Xcode project
+        id: probe
+        run: |
+          if ls clients/ios/*.xcodeproj clients/ios/*.xcworkspace >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No Xcode project yet — iOS is phase 3." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Build
+        if: steps.probe.outputs.exists == 'true'
+        run: |
+          xcodebuild -scheme HealthSync -destination 'platform=iOS Simulator,name=iPhone 16' build
