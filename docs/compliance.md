@@ -25,6 +25,12 @@ Three things are painful to retrofit, so they exist already:
 - **Data residency.** Cloudflare's Data Localization Suite offers jurisdictional
   restrictions. Decide the required jurisdiction *before* production data lands
   anywhere; moving it afterwards is a migration, not a setting.
+  As it stands, the dev database `health_sync_dev` was created in **ENAM**
+  (Eastern North America) with **no jurisdiction set**, because that is where
+  the creating call landed. That is acceptable for one engineer's own test data
+  and acceptable for nothing else. The staging and prod databases have
+  deliberately not been created: creating them is the moment the jurisdiction
+  gets decided, so that decision is not made by accident.
 - **Retention and deletion.** A real delete path, not a soft-delete flag. Users
   and tenants must be able to request full erasure, including from backups. The
   current schema has no delete path at all — this is unbuilt.

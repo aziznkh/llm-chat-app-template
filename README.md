@@ -53,9 +53,12 @@ npm run typecheck
 
 Run the ingest API locally:
 
+The dev D1 database already exists and is wired into both `wrangler.toml`
+files, with all migrations applied and a dev tenant seeded — see
+[docs/deployment.md](docs/deployment.md). For a purely local database instead:
+
 ```bash
 cd packages/ingest-api
-npx wrangler d1 create health_sync_dev          # put the id in wrangler.toml
 npm run db:migrate:local
 npx wrangler d1 execute health_sync_dev --local --file seed/dev.sql
 echo '{"dev-token-please-rotate":{"tenant_id":"tnt_dev","user_id":"usr_dev"}}' \
@@ -102,4 +105,5 @@ Point an MCP client at `http://localhost:8788/mcp` with the same bearer token.
 - [docs/architecture.md](docs/architecture.md) — the moving parts and why they are shaped this way
 - [docs/data-schema.md](docs/data-schema.md) — the four metric shapes and the platform mapping table
 - [docs/api.md](docs/api.md) — ingest endpoints, error contract, MCP tools
+- [docs/deployment.md](docs/deployment.md) — what exists on Cloudflare, the pipeline, and the secrets it needs
 - [docs/compliance.md](docs/compliance.md) — what phase 4 requires and what has to be built in early

@@ -15,7 +15,7 @@ ENVIRONMENT = "dev"
 [[d1_databases]]
 binding = "DB"
 database_name = "health_sync_dev"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "401a02a9-7c70-47dc-bc4c-15063f491c51"
 migrations_dir = "migrations"
 
 # Short-TTL cache for verified tokens (spec §9). Optional in phase 1.
@@ -37,6 +37,7 @@ vars = { AUTH_MODE = "jwt", JWT_ISSUER = "https://auth.health-sync.invalid", JWT
 [[env.staging.d1_databases]]
 binding = "DB"
 database_name = "health_sync_staging"
+# Not created yet: pick a jurisdiction first (docs/compliance.md).
 database_id = "REPLACE_WITH_D1_ID"
 migrations_dir = "migrations"
 
@@ -47,5 +48,6 @@ vars = { AUTH_MODE = "jwt", JWT_ISSUER = "https://auth.health-sync.invalid", JWT
 [[env.prod.d1_databases]]
 binding = "DB"
 database_name = "health_sync_prod"
+# Not created yet: pick a jurisdiction first (docs/compliance.md).
 database_id = "REPLACE_WITH_D1_ID"
 migrations_dir = "migrations"
